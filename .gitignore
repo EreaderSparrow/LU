@@ -1,0 +1,25 @@
+# Rust / Cargo build outputs
+/target/
+**/*.rs.bk
+
+# Packaging & release artifacts
+/dist/
+/*.tar.gz
+/*.tar.zst
+/*.deb
+/*.rpm
+/*.AppImage
+/*.pkg.tar.zst
+
+# Local temporary & swap files
+*.tmp
+*.tmp.*
+*.bak
+*.swp
+*~
+.DS_Store
+
+# Local test fixtures & profiling dumps
+perf.data*
+flamegraph.svg
+/scratch/
