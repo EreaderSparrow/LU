@@ -1,0 +1,20 @@
+[package]
+name = "lu-dev"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Minimal GTK4 developer test workbench for LU (pure IPC client of lud)"
+
+[[bin]]
+name = "lu-dev"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+gtk4.workspace = true
+lu-core.workspace = true
+lu-protocol.workspace = true

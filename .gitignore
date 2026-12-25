@@ -23,3 +23,6 @@
 perf.data*
 flamegraph.svg
 /scratch/
+
+# External UI design skills reference pack (local audit docs, not part of LU binary/repo)
+/skills-main/

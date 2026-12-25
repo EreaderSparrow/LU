@@ -1,0 +1,23 @@
+[package]
+name = "lud"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Headless unprivileged background hardware & telemetry daemon for LU"
+
+[[bin]]
+name = "lud"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+libc.workspace = true
+lu-core.workspace = true
+lu-protocol.workspace = true
+rmp-serde.workspace = true
+tokio.workspace = true
+zbus.workspace = true

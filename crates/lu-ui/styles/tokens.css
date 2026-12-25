@@ -1,0 +1,128 @@
+/* ==========================================================================
+   LU (Linux Utility) — Neutral Dark Zinc & Cobalt Role-Mapped Design Tokens
+   Built on better-colors (Radix 12-step semantic roles, verified WCAG AA
+   contrast pairs) and better-typography (descending semantic type scale).
+   ========================================================================== */
+
+/* 1. Primitive Neutral Ramp (Pure dark zinc — zero muddy blue-slate cast) */
+@define-color zinc_1             #09090B;
+@define-color zinc_2             #0E0E11;
+@define-color zinc_3             #141418;
+@define-color zinc_4             #1B1B21;
+@define-color zinc_5             #23232B;
+@define-color zinc_6             #2C2C36;
+@define-color zinc_10            #8A8A96;
+@define-color zinc_11            #A8A8B3;
+@define-color zinc_12            #FAFAFA;
+
+/* 2. Primitive Cobalt Accent Ramp (AA-verified solid fill >= 5.17:1 w/ white) */
+@define-color cobalt_subtle      rgba(59, 130, 246, 0.14);
+@define-color cobalt_border      rgba(96, 165, 250, 0.32);
+@define-color cobalt_solid       #2563EB;
+@define-color cobalt_solid_hover #1D4ED8;
+@define-color cobalt_text        #60A5FA;
+
+/* 3. Semantic Surface & Chrome Tokens */
+@define-color bg_canvas          @zinc_1;
+@define-color bg_rail            @zinc_2;
+@define-color bg_surface         @zinc_3;
+@define-color bg_input           @zinc_4;
+@define-color bg_surface_hover   @zinc_5;
+@define-color bg_elevated        #18181E;
+@define-color bg_active_pill     @zinc_6;
+
+/* 4. Semantic Structural & Control Boundary Tokens */
+@define-color border_hairline    rgba(255, 255, 255, 0.07);
+@define-color border_default     rgba(255, 255, 255, 0.12);
+@define-color border_strong      rgba(255, 255, 255, 0.20);
+@define-color border_focus       @cobalt_text;
+
+/* 5. Semantic Text Hierarchy (All pairs >= 4.5:1 AA on canvas & surface) */
+@define-color text_primary       @zinc_12;
+@define-color text_secondary     @zinc_11;
+@define-color text_muted         @zinc_10;
+
+/* 6. Semantic Interactive Accent Tokens */
+@define-color accent_fg          @cobalt_text;
+@define-color accent_solid       @cobalt_solid;
+@define-color accent_solid_hover @cobalt_solid_hover;
+@define-color accent_subtle_bg   @cobalt_subtle;
+@define-color accent_subtle_brd  @cobalt_border;
+
+/* 7. Semantic Status Tokens (Separated >= 15 deg OKLCH hue from cobalt) */
+@define-color status_ok          #34D399;
+@define-color status_ok_bg       rgba(52, 211, 153, 0.12);
+@define-color status_warn        #FBBF24;
+@define-color status_warn_bg     rgba(251, 191, 36, 0.12);
+@define-color status_danger      #F87171;
+@define-color status_danger_bg   rgba(248, 113, 113, 0.12);
+
+/* 8. Root Typography & Descending Type Scale */
+window.lu-window,
+window.lu-window > box {
+  background-color: @bg_canvas;
+  color: @text_primary;
+  font-family: "Inter", "Adwaita Sans", "Noto Sans", "Cantarell", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.lu-mono {
+  font-family: "JetBrains Mono", "Adwaita Mono", "DejaVu Sans Mono", monospace;
+  font-feature-settings: "tnum" 1;
+}
+
+.lu-tabular {
+  font-feature-settings: "tnum" 1;
+}
+
+.lu-page-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: @text_primary;
+}
+
+.lu-page-subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  color: @text_secondary;
+}
+
+.lu-title-workspace {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: @text_primary;
+}
+
+.lu-title-card {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  color: @text_primary;
+}
+
+.lu-label-strong {
+  font-size: 13px;
+  font-weight: 500;
+  color: @text_primary;
+}
+
+.lu-subtitle {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: @text_secondary;
+}
+
+.lu-micro {
+  font-size: 11.5px;
+  font-weight: 400;
+  color: @text_muted;
+}
+
+.lu-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: @text_secondary;
+}

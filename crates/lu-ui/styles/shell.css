@@ -1,0 +1,271 @@
+/* ==========================================================================
+   LU Shell & Surfaces — Concentric Radii, Dark Ring Elevation, Shared Edges
+   Built on better-ui (surfaces.md dark 1px white/8% ring, concentric radii)
+   and better-layout (group with 24px space, one shared 28px content edge).
+   ========================================================================== */
+
+/* Left Navigation Sidebar */
+.lu-rail {
+  background-color: @bg_rail;
+  border-right: 1px solid @border_hairline;
+  padding: 14px 10px 12px 10px;
+}
+
+.lu-brand-row {
+  padding: 2px 6px 10px 6px;
+}
+
+.lu-brand-mark {
+  background-color: @text_primary;
+  color: @bg_canvas;
+  border-radius: 7px;
+  padding: 3px 8px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.4px;
+}
+
+.lu-brand-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.15px;
+  color: @text_primary;
+}
+
+.lu-nav-group-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: @text_muted;
+  padding: 8px 10px 4px 10px;
+}
+
+/* Optical padding: 10px icon-leading side, 12px text-trailing side (better-ui) */
+button.lu-rail-btn {
+  background: transparent;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: @text_secondary;
+  padding: 7px 12px 7px 10px;
+  min-height: 34px;
+  font-weight: 500;
+  box-shadow: none;
+  transition: background-color 130ms ease-out,
+              color 130ms ease-out;
+}
+
+button.lu-rail-btn:hover {
+  background-color: rgba(255, 255, 255, 0.045);
+  color: @text_primary;
+}
+
+button.lu-rail-btn.active {
+  background-color: @bg_surface_hover;
+  border-color: rgba(255, 255, 255, 0.08);
+  color: @text_primary;
+  font-weight: 600;
+}
+
+/* Main Content Stage — Shared 28px inline edge & 24px vertical group rhythm */
+.lu-stage-scroll {
+  background-color: @bg_canvas;
+}
+
+.lu-stage-pad {
+  padding: 24px 28px 32px 28px;
+}
+
+.lu-compact-window .lu-stage-pad {
+  padding: 16px 14px 24px 14px;
+}
+
+.lu-compact-window .lu-card {
+  padding: 14px 14px;
+}
+
+flowbox.lu-flow-strip {
+  padding: 0;
+  margin: 0;
+}
+
+flowbox.lu-flow-strip > flowboxchild {
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Primary Elevated Surface Card (dark ring shadow + forced-colors border) */
+.lu-card {
+  background-color: @bg_surface;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.075);
+}
+
+/* Concentric Inner Surface (16px outer card -> 10px inner well/row) */
+.lu-card-subtle {
+  background-color: @bg_input;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 11px 14px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Unified Control Container Tile (Used identically for Toggles, Titled Dropdowns,
+   Color Swatches, and Inline Spinboxes so vertical & horizontal edges align 1:1) */
+.lu-control-tile,
+.lu-switch-tile {
+  background-color: @bg_input;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  border-radius: 10px;
+  padding: 5px 12px;
+  min-height: 36px;
+  box-shadow: none;
+  transition: background-color 120ms ease-out,
+              border-color 120ms ease-out;
+}
+
+.lu-control-tile:hover,
+.lu-switch-tile:hover {
+  background-color: @bg_surface_hover;
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.lu-tile-prefix {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: @text_secondary;
+}
+
+.lu-layer-row {
+  background-color: @bg_input;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 7px 10px;
+  transition: background-color 120ms ease-out,
+              border-color 120ms ease-out;
+}
+
+.lu-layer-row:hover {
+  background-color: @bg_surface_hover;
+}
+
+.lu-layer-row.selected {
+  background-color: @accent_subtle_bg;
+  border-color: @accent_subtle_brd;
+}
+
+/* Media & Hardware Bezel Stage Well (1px white/10% inner outline per better-ui) */
+.lu-video-well {
+  background-color: #070709;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);
+}
+
+/* Actionable Permission / Setup Callout Banners */
+.lu-banner-warn {
+  background-color: @status_warn_bg;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: @text_primary;
+}
+
+.lu-banner-ok {
+  background-color: @status_ok_bg;
+  border: 1px solid rgba(52, 211, 153, 0.26);
+  border-radius: 12px;
+  padding: 10px 14px;
+  color: @text_primary;
+}
+
+/* Bottom 28px Collapsed Flight Recorder & Resource Strip */
+.lu-status-strip {
+  background-color: @bg_rail;
+  border-top: 1px solid @border_hairline;
+  min-height: 28px;
+  padding: 2px 14px;
+}
+
+.lu-console-drawer {
+  background-color: @bg_rail;
+  border-top: 1px solid @border_default;
+  padding: 10px 16px 12px 16px;
+}
+
+textview.lu-console-log,
+textview.lu-console-log text {
+  background-color: @bg_canvas;
+  color: @text_secondary;
+  font-family: "JetBrains Mono", "Adwaita Mono", monospace;
+  font-size: 11.5px;
+}
+
+/* Redundant Color + Shape Status Badges (WCAG 1.4.1) */
+.lu-dot-ok {
+  color: @status_ok;
+}
+
+.lu-dot-warn {
+  color: @status_warn;
+}
+
+.lu-dot-danger {
+  color: @status_danger;
+}
+
+.lu-pill-ok {
+  background-color: @status_ok_bg;
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: @status_ok;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.lu-pill-warn {
+  background-color: @status_warn_bg;
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: @status_warn;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.lu-pill-danger {
+  background-color: @status_danger_bg;
+  border: 1px solid rgba(248, 113, 113, 0.30);
+  color: @status_danger;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.lu-pill-muted {
+  background-color: @bg_input;
+  border: 1px solid @border_hairline;
+  color: @text_secondary;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.lu-pill-accent {
+  background-color: @accent_subtle_bg;
+  border: 1px solid @accent_subtle_brd;
+  color: @accent_fg;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 11.5px;
+  font-weight: 500;
+}

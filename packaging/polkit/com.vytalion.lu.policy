@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC
+ "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+ "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>LU — Linux Utility</vendor>
+  <vendor_url>https://github.com/vytalion/LU</vendor_url>
+
+  <action id="com.vytalion.lu.install-udev-rules">
+    <description>Grant seat-scoped rootless USB/HID hardware access for LU</description>
+    <message>Authentication is required to install LU's seat-scoped udev hardware permission rules (/etc/udev/rules.d/70-lu-hardware.rules).</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/lu-privileged-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">false</annotate>
+  </action>
+
+  <action id="com.vytalion.lu.setup-v4l2loopback">
+    <description>Configure LU Virtual Camera (v4l2loopback) kernel module</description>
+    <message>Authentication is required to load and configure LU Virtual Camera (v4l2loopback with exclusive_caps=1).</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/bin/lu-privileged-helper</annotate>
+    <annotate key="org.freedesktop.policykit.exec.allow_gui">false</annotate>
+  </action>
+</policyconfig>

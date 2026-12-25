@@ -1,0 +1,42 @@
+# LU (Linux Utility) — Seat-Scoped Rootless Hardware Access Rules
+#
+# IMPORTANT: Must be numbered < 73 (70-lu-hardware.rules) so TAG+="uaccess"
+# is evaluated BEFORE systemd's /usr/lib/udev/rules.d/73-seat-late.rules
+# runs `RUN{builtin}+="uaccess"`.
+#
+# Install:
+#   sudo install -Dm644 packaging/udev/70-lu-hardware.rules /etc/udev/rules.d/70-lu-hardware.rules
+#   sudo udevadm control --reload-rules && sudo udevadm trigger --action=add --subsystem-match=usb --subsystem-match=hidraw && sudo udevadm settle
+
+ACTION=="remove", GOTO="lu_hardware_end"
+
+# Thermalright / ChiZhu Tech USBDISPLAY AIO Watercooler LCD Controllers (USBLCDNew)
+SUBSYSTEM=="usb", ATTR{idVendor}=="87ad", ATTR{idProduct}=="70db", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="87cd", ATTR{idProduct}=="70db", TAG+="uaccess"
+
+# Anker PowerConf C200 / C300 / B600 UVC Extension Unit, USBDEVFS EP0 & HID Auxiliary Interfaces
+SUBSYSTEM=="usb", ATTR{idVendor}=="291a", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="291a", TAG+="uaccess"
+
+# LU Virtual Camera (v4l2loopback) — stamp ':capture:' for Discord (libudev) & PipeWire (WirePlumber libspa-v4l2)
+SUBSYSTEM=="video4linux", ATTR{name}=="LU Virtual Camera", ENV{ID_V4L_CAPABILITIES}=":capture:", TAG+="uaccess"
+
+# Gigabyte / ITE Motherboard ARGB & RGB Controllers (048d:5702 / 048d:8297)
+SUBSYSTEM=="usb", ATTR{idVendor}=="048d", ATTR{idProduct}=="5702", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="048d", ATTR{idProduct}=="8297", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="5702", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="048d", ATTRS{idProduct}=="8297", TAG+="uaccess"
+
+# Corsair, Razer, ASUS, MSI & Cooler Master RGB USB/HID Controllers
+SUBSYSTEM=="usb", ATTR{idVendor}=="1b1c", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1b1c", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1532", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1532", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="0b05", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0b05", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="1462", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="2516", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2516", TAG+="uaccess"
+
+LABEL="lu_hardware_end"
